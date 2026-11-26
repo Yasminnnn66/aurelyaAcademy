@@ -1,4 +1,8 @@
 <?php
+// Avisos do PHP vão para o log, nunca para o corpo JSON da API.
+ini_set('display_errors', '0');
+ini_set('log_errors', '1');
+error_reporting(E_ALL);
 require_once __DIR__ . '/../php/conexao.php';
 require_once __DIR__ . '/../php/autenticacao.php';
 require_once __DIR__ . '/../php/registros.php';
@@ -17,7 +21,7 @@ try {
     $escritas = ['cadastrar','editar','excluir'];
     if (!in_array($acao, array_merge($leituras,$escritas), true)) throw new RuntimeException('Ação inválida.',400);
     if (in_array($acao,$leituras,true) && $metodo !== 'GET' || in_array($acao,$escritas,true) && $metodo !== 'POST') throw new RuntimeException('Método não permitido.',405);
-    $id = usuarioAutenticado();
+    $id = in_array($acao, ['catalogo','conselho'], true) ? null : usuarioAutenticado();
     $pdo = conectar();
     aplicarPermissao($pdo, $id);
     if (!in_array($acao,['catalogo','conselho','admin','meu_boletim'],true)) exigirAdmin($pdo,$id);
@@ -53,7 +57,9 @@ try {
     }
     $pdo->commit();
     echo json_encode(['data'=>$resultado], JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
-} catch (Throwable $e) {
+ } catch (Throwable $e) {
+    // Diagnóstico sem tokens, senhas ou dados pessoais.
+    error_log('Aurelia API: ' . ($acao ?? 'desconhecida') . ' / ' . get_class($e) . ' / ' . $e->getCode());
     if ($pdo && $pdo->inTransaction()) $pdo->rollBack();
     if ($e instanceof PDOException) {
         $codigo = (string)$e->getCode();

@@ -2,7 +2,8 @@
 // Supabase Auth continua responsável pelas senhas e sessões.
 // O PHP verifica o token antes de confiar na identidade do usuário.
 function usuarioAutenticado(): ?string {
-    $cabecalho = $_SERVER['HTTP_AUTHORIZATION'] ?? $_SERVER['REDIRECT_HTTP_AUTHORIZATION'] ?? '';
+    $token = $_SERVER['HTTP_X_AURELIA_SESSION'] ?? '';
+    $cabecalho = $token !== '' ? 'Bearer ' . $token : ($_SERVER['HTTP_AUTHORIZATION'] ?? $_SERVER['REDIRECT_HTTP_AUTHORIZATION'] ?? '');
     if ($cabecalho === '') return null;
     if (!preg_match('/^Bearer ([A-Za-z0-9._-]+)$/i', $cabecalho, $match)) {
         throw new RuntimeException('Sessão inválida.', 401);
@@ -19,8 +20,10 @@ function usuarioAutenticado(): ?string {
     ]);
     $resposta = curl_exec($curl);
     $status = curl_getinfo($curl, CURLINFO_HTTP_CODE);
-    curl_close($curl);
-    if ($status !== 200 || $resposta === false) throw new RuntimeException('Sessão inválida ou expirada.', 401);
+    // PHP 8.5: o objeto CurlHandle é liberado automaticamente.
+    unset($curl);
+    if ($resposta === false || $status >= 500 || $status === 0) throw new RuntimeException('Não foi possível verificar a sessão. Tente novamente.', 503);
+    if ($status !== 200) throw new RuntimeException('Sessão inválida ou expirada.', 401);
     $usuario = json_decode($resposta, true);
     $id = $usuario['id'] ?? '';
     if (!is_string($id) || !preg_match('/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i', $id) || empty($usuario['email_confirmed_at'])) {
