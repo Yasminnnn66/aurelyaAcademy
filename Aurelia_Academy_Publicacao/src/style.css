@@ -128,3 +128,6 @@ dialog[open]{animation:page-arrive .2s ease-out}
 
 /* Estado de carregamento e consulta de conta. */
 #buscar-conta{align-self:flex-start;margin-top:6px}#conta-feedback{overflow-wrap:anywhere;line-height:1.5}.loading{padding:2rem 0;color:var(--muted,#c2b5d4)}
+
+/* Desempenho acadêmico e distribuição por reino, sem bibliotecas adicionais. */
+.grade-bars{margin:1rem 0 1.5rem}.realm-dashboard{grid-column:1/-1}.realm-dashboard .bar-row{margin-top:.9rem}.status-track{margin-bottom:.7rem}
