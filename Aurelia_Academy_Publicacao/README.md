@@ -6,25 +6,25 @@ Universidade fictícia de fadas, com estética fairytale night. Esta versão sub
 
 ## Publicação já configurada
 
-O banco de dados `aurelia-academy` já foi criado, com as quatro tabelas e os dados iniciais. O projeto Vercel `aurelia-academy` foi vinculado ao repositório `Yasminnnn66/aurelyaAcademy`, com as variáveis de ambiente publicáveis configuradas. Não execute novamente o schema no banco existente. Envie o conteúdo desta pasta à raiz do repositório para iniciar o deploy. Falta criar e autorizar o usuário administrador e validar o site após a publicação.
+O banco de dados `aurelia-academy` já foi criado, com as quatro tabelas e os dados iniciais. O projeto Vercel `aurelia-academy` foi vinculado ao repositório `Yasminnnn66/aurelyaAcademy`, com as variáveis de ambiente publicáveis configuradas. Não execute novamente o schema no banco existente. O site está publicado em https://aurelia-academy-five.vercel.app. A Vercel usa o diretório Aurelia_Academy_Publicacao. Falta autorizar o primeiro administrador e testar a confirmação de e-mail e o CRUD completo.
 
 ## 1. Configurar o Supabase (para uma nova instalação)
 
 1. Crie um projeto novo no Supabase. Use um projeto dedicado para não misturar dados de outras aplicações.
 2. Abra SQL Editor e execute todo o arquivo `supabase/schema.sql` uma única vez. Ele cria as tabelas, relações, políticas de acesso e dados fictícios iniciais (6 cursos, 10 fadas, 8 mentoras).
-3. Em Authentication > Users, crie um usuário com seu e-mail e uma senha forte. Confirme o e-mail conforme necessário. Desative o cadastro público em Authentication > Sign In / Providers se não for necessário.
+3. Em Authentication > Users, crie um usuário com seu e-mail e uma senha forte. Confirme o e-mail conforme necessário. Mantenha o cadastro público por e-mail habilitado para a tela Criar conta. Preserve a confirmação de e-mail e configure um provedor SMTP autorizado para envio a novos usuários.
 4. Edite o e-mail de exemplo em `supabase/autorizar_admin.sql` e execute o script. Isso autoriza apenas esse usuário a gerenciar a secretaria. Não compartilhe a senha.
 5. Em Project Settings / API ou Connect, copie a URL do projeto e a chave **publishable** (ou a chave legada `anon`). Nunca use a chave secret/service_role no frontend.
 
 ## 2. Testar localmente (opcional)
 
-Com Node.js 20+ instalado, abra a pasta deste projeto:
+Com Node.js 22+ instalado, abra a pasta deste projeto:
 
 ```bash
 npm install
 ```
 
-Copie `.env.example` para `.env.local` e preencha as duas variáveis. Depois:
+Crie `.env.local` com `VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY`. Depois:
 
 ```bash
 npm run dev
@@ -38,7 +38,7 @@ Abra o endereço que o Vite mostrar. Sem as variáveis, a página pública apres
 2. Na Vercel, New Project > Import Git Repository. Selecione o repositório e o preset Vite.
 3. Em Environment Variables, adicione `VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY`, com os valores do Supabase.
 4. Deploy. O projeto usa rotas por hash, então não precisa de regras de redirecionamento. Se alterar as variáveis depois, faça novo deploy.
-5. No Supabase, ajuste Authentication > URL Configuration > Site URL para a URL final da Vercel. Acesse o portal e faça login.
+5. No Supabase, ajuste Authentication > URL Configuration > Site URL para a URL final da Vercel. Adicione também a URL base às Redirect URLs. Configure o serviço SMTP se necessário. Teste o cadastro, a confirmação do e-mail e o login.
 
 ## 4. Verificar após a publicação
 
@@ -61,4 +61,4 @@ Abra o endereço que o Vite mostrar. Sem as variáveis, a página pública apres
 
 ## Escopo
 
-A secretaria é administrativa. Não há login individual de estudantes/mentoras, boletim, frequência ou pagamentos. Os registros iniciais são fictícios. O sistema utiliza RLS e autorização no banco, não apenas ocultação de telas. O pacote não contém senhas ou chaves secretas.
+A secretaria é administrativa. Novos usuários podem criar conta com nome, e-mail e senha e acessar uma área pessoal de visitante. Isso não equivale a uma matrícula, nem concede acesso a registros acadêmicos. O nome é metadado de exibição, não autorização. Não há boletim, frequência ou pagamentos. Os registros iniciais são fictícios. O sistema utiliza RLS e autorização no banco, não apenas ocultação de telas. O pacote não contém senhas ou chaves secretas.

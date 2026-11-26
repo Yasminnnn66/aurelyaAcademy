@@ -14,7 +14,7 @@ Um curso possui zero ou mais fadas e mentoras. Cada fada e mentora pertence a um
 
 ## Fluxo
 
-Visitante → páginas públicas → catálogo e conselho (leitura pública). Administrador → autenticação Supabase → verificação e_admin() → dashboard ou módulo → consulta / formulário → validação → operação via SDK → políticas RLS e restrições do banco → mensagem de resultado.
+Visitante → páginas públicas → catálogo e conselho (leitura pública). Visitante cadastrado → Criar conta → Supabase Auth → confirmação de e-mail quando habilitada → área pessoal sem permissões administrativas. Administrador → autenticação Supabase → verificação e_admin() → dashboard ou módulo → consulta / formulário → validação → operação via SDK → políticas RLS e restrições do banco → mensagem de resultado.
 
 ## CRUDs e consultas
 
@@ -26,4 +26,4 @@ Supabase Auth autentica o usuário; a tabela de administradores autoriza o acess
 
 ## Limitações e verificação
 
-Projeto acadêmico com dados fictícios e acesso administrativo. A publicação e o teste integrado dependem de um projeto Supabase real e de uma conta Vercel. Não é uma solução de produção com gestão de notas, frequência ou matrículas independentes.
+Projeto acadêmico com dados fictícios, cadastro público de contas e acesso administrativo separado. O cadastro grava o nome apenas nos metadados de usuário e não cria registros de fadas nem concede privilégios. Teste da entrega de e-mails exige configuração do Supabase Auth. A publicação e o teste integrado dependem de um projeto Supabase real e de uma conta Vercel. Não é uma solução de produção com gestão de notas, frequência ou matrículas independentes.
