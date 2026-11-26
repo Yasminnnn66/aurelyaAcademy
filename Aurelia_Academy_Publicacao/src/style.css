@@ -106,3 +106,18 @@ dialog[open]{animation:page-arrive .2s ease-out}
 .founder-portrait figcaption small{font-size:10px;opacity:.8}
 .founder-copy h2{font-size:clamp(2.4rem,4.2vw,4rem)}
 @media(max-width:700px){.founder-story{grid-template-columns:1fr;gap:28px}.founder-frame{min-height:300px}.founder-frame .founder-image{max-height:420px}.enchanted-hero .fairy{right:7%;top:145px;bottom:auto;width:115px}.fairy-grove{min-height:270px}.fairy-grove>img{max-height:235px;width:135px}}
+
+/* A arquitetura da academia, inspirada na fotografia de referência. */
+.enchanted-hero{background:#0d1422}
+.enchanted-hero .university-night{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% center;filter:brightness(.88) saturate(.85);animation:landscape 26s ease-in-out infinite alternate}
+.enchanted-hero .hero-art:after{background:linear-gradient(90deg,#0d1422 0%,#0d1422b8 21%,#0d14224d 44%,transparent 73%),linear-gradient(0deg,#0d1422 0%,#0d142200 24%);z-index:3}
+.enchanted-hero .fairy{right:5%;bottom:14%;width:clamp(95px,12vw,170px);opacity:.75}
+.enchanted-hero .moon-seal{opacity:.12;right:5%;top:5%}
+.enchanted-hero .moon-halo{opacity:.4}
+.story>img[src$="universidade-noite.webp"]{width:100%;object-fit:cover;aspect-ratio:4/3;object-position:80% center;border-radius:3px;border:1px solid #d9c39740}
+.auth-illustration img[src$="universidade-noite.webp"]{width:100%;max-width:340px;aspect-ratio:4/5;object-fit:cover;object-position:78% center;border-radius:48% 48% 2px 2px;animation:none}
+@media(max-width:700px){
+.enchanted-hero .university-night{height:390px;object-position:79% top;filter:brightness(.83) saturate(.85)}
+.enchanted-hero .hero-art:after{background:linear-gradient(0deg,#0d1422 0%,#0d1422 42%,#0d1422c9 51%,#0d14224d 63%,transparent 82%)}
+.enchanted-hero .fairy{right:5%;top:155px;bottom:auto;width:95px}
+}
