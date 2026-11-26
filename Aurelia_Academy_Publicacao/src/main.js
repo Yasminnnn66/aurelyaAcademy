@@ -14,10 +14,58 @@ const seedCourses = [
 ].map(([nome,area,descricao],i)=>({id:i+1,nome,area,descricao}));
 const campus = [['','Jardim de Verdelume','Estufas de flores lunares, ervas mágicas e aulas de botânica.'],['','Observatório de Astralis','Uma torre aberta ao céu para estudar constelações e magia lunar.'],['','Biblioteca das Asas','Grimórios antigos, mapas dos reinos e espaços de estudo silencioso.'],['','Laboratório de Elixires','Bancadas de alquimia e experimentos com ingredientes encantados.'],['','Residências de Lúmen','Alojamentos acolhedores para estudantes de todos os reinos.'],['','Salão das Guardiãs','Espaço de cerimônias e celebrações da academia.']];
 
+// Opções oficiais da academia. O PHP também confere essas listas.
+const opcoesCadastro = {
+  "especie": [
+    "Fada alquimista",
+    "Fada da aurora",
+    "Fada das flores",
+    "Fada do fogo",
+    "Fada do vento",
+    "Fada elemental",
+    "Fada estelar",
+    "Fada guardiã",
+    "Fada lunar",
+    "Fada silvestre"
+  ],
+  "reino": [
+    "Bosque de Verdelume",
+    "Ilhas Celestes",
+    "Montes de Cindral",
+    "Reino das Brumas",
+    "Reino de Astralis",
+    "Reino de Lúmen",
+    "Vale de Aurelia"
+  ],
+  "afinidade": [
+    "Água",
+    "Constelações",
+    "Elixires",
+    "Escudos mágicos",
+    "Essências",
+    "Fogo",
+    "Luz",
+    "Luz das estrelas",
+    "Plantas",
+    "Proteção de portais",
+    "Raízes antigas",
+    "Runas antigas",
+    "Terra",
+    "Vento"
+  ],
+  "area": [
+    "Alquimia",
+    "Cosmos",
+    "Elementos",
+    "Feitiços",
+    "Natureza",
+    "Proteção"
+  ]
+};
 const modules = {
- fadas:{title:'Registro de Fadas',singular:'fada',subtitle:'Acompanhe a jornada acadêmica de cada estudante.',icon:'',fields:[['nome','Nome',100],['especie','Espécie',80],['reino','Reino de origem',80],['afinidade','Afinidade mágica',80],['curso_id','Formação','curso'],['status','Situação','status'],['nota1','Nota da avaliação 1','nota'],['nota2','Nota da avaliação 2','nota'],['aulas','Aulas ministradas','inteiro'],['faltas','Faltas','inteiro'],['user_id','Código da conta da estudante (opcional)','uuid']],cols:[['nome','Nome'],['especie','Espécie'],['reino','Reino'],['afinidade','Afinidade'],['cursos','Formação'],['status','Situação']],filter:'curso_id'},
- cursos:{title:'Cursos Mágicos',singular:'curso',subtitle:'Organize os caminhos de aprendizado da academia.',icon:'',fields:[['nome','Nome',100],['area','Área da magia',80],['descricao','Descrição','textarea']],cols:[['nome','Nome'],['area','Área'],['descricao','Descrição']],filter:'area'},
- mentoras:{title:'Conselho de Mentoras',singular:'mentora',subtitle:'Gerencie as professoras e suas especialidades.',icon:'',fields:[['nome','Nome',100],['especialidade','Especialidade',80],['reino','Reino de origem',80],['curso_id','Formação','curso']],cols:[['nome','Nome'],['especialidade','Especialidade'],['reino','Reino'],['cursos','Formação']],filter:'curso_id'}
+ fadas:{title:'Registro de Fadas',singular:'fada',subtitle:'Acompanhe a jornada acadêmica de cada estudante.',icon:'',fields:[['nome','Nome',100],['especie','Espécie','opcao'],['reino','Reino de origem','opcao'],['afinidade','Afinidade mágica','opcao'],['curso_id','Formação','curso'],['status','Situação','status'],['nota1','Nota da avaliação 1','nota'],['nota2','Nota da avaliação 2','nota'],['aulas','Aulas ministradas','inteiro'],['faltas','Faltas','inteiro'],['user_id','Código da conta da estudante (opcional)','uuid']],cols:[['nome','Nome'],['especie','Espécie'],['reino','Reino'],['afinidade','Afinidade'],['cursos','Formação'],['status','Situação']],filter:'curso_id'},
+ cursos:{title:'Cursos Mágicos',singular:'curso',subtitle:'Organize os caminhos de aprendizado da academia.',icon:'',fields:[['nome','Nome',100],['area','Área da magia','opcao'],['descricao','Descrição','textarea']],cols:[['nome','Nome'],['area','Área'],['descricao','Descrição']],filter:'area'},
+ mentoras:{title:'Conselho de Mentoras',singular:'mentora',subtitle:'Gerencie as professoras e suas especialidades.',icon:'',fields:[['nome','Nome',100],['especialidade','Especialidade',80],['reino','Reino de origem','opcao'],['curso_id','Formação','curso']],cols:[['nome','Nome'],['especialidade','Especialidade'],['reino','Reino'],['cursos','Formação']],filter:'curso_id'}
 };
 const states=Object.fromEntries(Object.keys(modules).map(k=>[k,{search:'',filter:'',sort:'nome:asc',page:1}]));
 let user=null, admin=false, authError='', authInfo='', revision=0, flash='', lastRoute='';
@@ -121,12 +169,49 @@ function studentReport(row,preview=false) {
 async function memberPage(){const inicial=portalInicial;portalInicial=null;const row=inicial&&!inicial.admin?inicial.boletim:await consultar('meu_boletim');if(row)return studentReport(row);const name=typeof user?.user_metadata?.nome==='string'?user.user_metadata.nome.trim().slice(0,100):'';return `<section class="member-page"><div class="section-head"><div><span class="eyebrow">PORTAL DA ESTUDANTE</span><h1>Olá${name?', '+esc(name):''}.</h1><p>Sua conta está criada. A matrícula precisa ser vinculada pela secretaria.</p></div><button class="button secondary" id="logout">Sair</button></div><div class="member-grid"><article class="card"><h3>Minha matrícula</h3><p>Aguardando vínculo acadêmico. Envie o código abaixo à secretaria para que ela associe sua conta ao cadastro de estudante.</p><label>Código da conta<input readonly value="${esc(user.id)}" id="account-code"></label><button type="button" class="button secondary small" id="copy-account">Copiar código</button><small id="copy-feedback" role="status"></small></article><article class="card"><h3>Formações</h3><p>Consulte as áreas de estudo da academia.</p>${link('formacoes','Ver formações','button')}</article><article class="card"><h3>Vida acadêmica</h3><p>Conheça o campus enquanto aguarda a matrícula.</p>${link('campus','Conhecer o campus','text-link')}</article></div>${authError?notice(authError):''}</section>`}
 async function previewStudent(id){if(!Number.isSafeInteger(id)||id<1)throw new Error('Matrícula inválida.');const row=await consultar('boletim',{id});return studentReport(row,true)}
 function portalShell(content){return `<section class="portal"><aside class="sidebar"><div class="side-brand"><img src="/img/emblema.svg" alt=""><div><strong>Portal Aurelia</strong><small>Secretaria acadêmica</small></div></div><nav aria-label="Menu acadêmico">${[['portal','Visão geral'],...Object.entries(modules).map(([k,v])=>['portal/'+k,v.icon+' '+v.title])].map(([p,t])=>`<a href="#${p}" ${route()===p?'aria-current="page"':''}>${t}</a>`).join('')}</nav><div class="account"><small>Administração</small><span>${esc(user?.email)}</span><button id="logout" class="button secondary small">Sair</button></div></aside><div class="portal-main">${flash?notice(flash,'success'):''}${content}</div></section>`}
-async function dashboard(){const inicial=portalInicial;portalInicial=null;const {fadas:fs,cursos:cs,mentoras:ms}=inicial?.admin?inicial.dashboard:await consultar('dashboard');const total=fs.length;return `<span class="eyebrow">SECRETARIA ACADÊMICA</span><h1>Visão geral</h1><p>Um panorama da comunidade mágica de Aurelia.</p><div class="stats">${[[total,'Estudantes',''],[cs.length,'Formações',''],[ms.length,'Mentoras',''],[new Set(fs.map(f=>f.reino)).size,'Reinos','']].map(([n,t,i])=>`<article class="card stat"><strong>${n}</strong><small>${t}</small></article>`).join('')}</div><div class="dashboard-grid"><article class="card"><h3>Estudantes por formação</h3>${cs.map(c=>{const n=fs.filter(f=>f.curso_id===c.id).length;return `<div class="bar-row"><span>${esc(c.nome)}</span><strong>${n}</strong><div class="track"><div style="width:${total?100*n/total:0}%"></div></div></div>`}).join('')||'<p>Nenhum curso.</p>'}</article><article class="card"><h3>Situação acadêmica</h3>${['Matriculada','Trancada','Concluída'].map(s=>`<div class="bar-row"><span>${s}</span><strong>${fs.filter(f=>f.status===s).length}</strong><div class="track status-track"><div style="width:${total?100*fs.filter(f=>f.status===s).length/total:0}%"></div></div></div>`).join('')}<h3>Acesso rápido</h3>${Object.entries(modules).map(([k,v])=>link('portal/'+k,v.title+' →','quick')).join('')}</article><article class="card realm-dashboard"><h3>Estudantes por reino</h3>${[...new Set(fs.map(f=>f.reino))].sort((a,b)=>fs.filter(f=>f.reino===b).length-fs.filter(f=>f.reino===a).length).map(reino=>{const n=fs.filter(f=>f.reino===reino).length;return `<div class="bar-row"><span>${esc(reino)}</span><strong>${n}</strong><div class="track"><div style="width:${total?100*n/total:0}%"></div></div></div>`}).join('')||'<p>Nenhum reino cadastrado.</p>'}</article></div>`}
+// Contagens simples, reaproveitando os registros já carregados pelo PHP.
+function contarPor(registros,campo,opcoes) {
+  return opcoes.map(nome=>({nome,total:registros.filter(r=>r[campo]===nome).length}));
+}
+function graficoBarras(dados) {
+  const maior=Math.max(1,...dados.map(d=>d.total));
+  return dados.map(d=>`<div class="bar-row"><span>${esc(d.nome)}</span><strong>${d.total}</strong><div class="track"><div style="width:${100*d.total/maior}%"></div></div></div>`).join('')||'<p>Sem dados.</p>';
+}
+function graficoRosca(dados,total) {
+  const cores=['#a9d6bd','#e1c18c','#b49ad9'];let inicio=0;
+  const partes=dados.map((d,i)=>{const fim=inicio+(total?100*d.total/total:0);const parte=`${cores[i]} ${inicio}% ${fim}%`;inicio=fim;return parte;});
+  return `<div class="donut-layout"><div class="donut" style="background:${total?'conic-gradient('+partes.join(',')+')':'#303047'}" aria-hidden="true"><div><strong>${total}</strong><small>matrículas</small></div></div><div class="chart-legend">${dados.map((d,i)=>`<div><span class="chart-dot" style="background:${cores[i]}"></span><span>${esc(d.nome)}</span><strong>${d.total}</strong></div>`).join('')}</div></div>`;
+}
+function graficoColunas(dados) {
+  const maior=Math.max(1,...dados.map(d=>d.total));
+  return `<div class="column-chart">${dados.map((d,i)=>`<div class="column-item"><strong>${d.total}</strong><div class="column-space"><div class="column-fill" style="height:${100*d.total/maior}%"></div></div><small>${i+1}</small></div>`).join('')}</div><div class="realm-key">${dados.map((d,i)=>`<span>${i+1} · ${esc(d.nome)}</span>`).join('')}</div>`;
+}
+async function dashboard(){
+  const inicial=portalInicial;portalInicial=null;
+  const {fadas:fs,cursos:cs,mentoras:ms}=inicial?.admin?inicial.dashboard:await consultar('dashboard');
+  const total=fs.length;
+  const cursos=cs.map(c=>({nome:c.nome,total:fs.filter(f=>String(f.curso_id)===String(c.id)).length}));
+  const reinos=contarPor(fs,'reino',opcoesCadastro.reino);
+  const situacoes=contarPor(fs,'status',['Matriculada','Trancada','Concluída']);
+  const resultados=fs.map(f=>resultadoAcademico(mediaAcademica(f.nota1,f.nota2),f.aulas>0?100*(f.aulas-f.faltas)/f.aulas:null,f.status).titulo);
+  const desempenho=['Aprovada','Em exame','Reprovada','Aguardando avaliações','Não avaliada'].map(nome=>({nome,total:resultados.filter(r=>r===nome).length}));
+  const afinidades=contarPor(fs,'afinidade',opcoesCadastro.afinidade).sort((a,b)=>b.total-a.total).slice(0,5);
+  const especies=contarPor(fs,'especie',opcoesCadastro.especie).sort((a,b)=>b.total-a.total).slice(0,5);
+  const cores=['#a9d6bd','#e1c18c','#e7a0af','#b49ad9','#68758f'];
+  return `<section class="overview"><span class="eyebrow">SECRETARIA ACADÊMICA</span><h1>Visão geral</h1><p>Um panorama da comunidade mágica de Aurelia.</p><div class="stats">${[[total,'Estudantes'],[cs.length,'Formações'],[ms.length,'Mentoras'],[new Set(fs.map(f=>f.reino)).size,'Reinos']].map(([n,t])=>`<article class="card stat"><strong>${n}</strong><small>${t}</small></article>`).join('')}</div>
+  <div class="dashboard-grid overview-grid"><article class="card"><h3>Estudantes por formação</h3><p class="chart-subtitle">Quantidade em cada curso</p>${graficoBarras(cursos)}</article>
+  <article class="card"><h3>Situação das matrículas</h3><p class="chart-subtitle">Distribuição dos registros acadêmicos</p>${graficoRosca(situacoes,total)}</article>
+  <article class="card"><h3>Estudantes por reino</h3><p class="chart-subtitle">Origem da comunidade mágica</p>${graficoColunas(reinos)}</article>
+  <article class="card"><h3>Resultado acadêmico atual</h3><p class="chart-subtitle">Mesmos critérios do boletim individual</p><div class="stacked-chart" aria-hidden="true">${desempenho.map((d,i)=>`<div style="width:${total?100*d.total/total:0}%;background:${cores[i]}"></div>`).join('')}</div><div class="chart-legend">${desempenho.map((d,i)=>`<div><span class="chart-dot" style="background:${cores[i]}"></span><span>${d.nome}</span><strong>${d.total}</strong></div>`).join('')}</div></article>
+  <article class="card"><h3>Afinidades mais frequentes</h3><p class="chart-subtitle">Cinco magias mais registradas</p>${graficoBarras(afinidades)}</article>
+  <article class="card"><h3>Tipos de fada mais frequentes</h3><p class="chart-subtitle">Cinco espécies mais registradas</p>${graficoBarras(especies)}</article>
+  <article class="card overview-quick"><h3>Acesso rápido</h3><div>${Object.entries(modules).map(([k,v])=>link('portal/'+k,v.title+' →','quick')).join('')}</div></article></div></section>`;
+}
 let cursosDaLista = [];
 let portalInicial = null;
 async function listPage(k){const m=modules[k],s=states[k];const {rows,count,courses,areas}=await consultar('listar',{tabela:k,...s});cursosDaLista=courses;const pages=Math.max(1,Math.ceil(count/6));if(s.page>pages){s.page=pages;return listPage(k)}const options=(k==='cursos'?areas.map(a=>[a,a]):courses.map(c=>[c.id,c.nome]));return `<div class="section-head"><div><span class="eyebrow">GESTÃO ACADÊMICA</span><h1>${m.title}</h1><p>${m.subtitle}</p></div><button class="button" id="new-record">+ Novo cadastro</button></div><form id="filters" class="filters"><label>Pesquisar por nome<input name="search" maxlength="100" value="${esc(s.search)}" placeholder="Digite um nome"></label><label>${k==='cursos'?'Área':'Formação'}<select name="filter"><option value="">Todas</option>${options.map(([v,t])=>`<option value="${esc(v)}" ${String(v)===s.filter?'selected':''}>${esc(t)}</option>`).join('')}</select></label><label>Ordenar<select name="sort">${[['nome:asc','Nome A–Z'],['nome:desc','Nome Z–A'],['criado_em:desc','Mais recentes']].map(([v,t])=>`<option value="${v}" ${s.sort===v?'selected':''}>${t}</option>`).join('')}</select></label><button class="button secondary">Buscar</button></form><div class="table-wrap"><table><thead><tr>${m.cols.map(([,t])=>`<th>${t}</th>`).join('')}<th>Ações</th></tr></thead><tbody>${rows.map(row=>`<tr>${m.cols.map(([c])=>`<td>${esc(c==='cursos'?row.cursos?.nome:row[c])}</td>`).join('')}<td><div class="row-actions">${k==='fadas'?link('portal/estudante/'+row.id,'Boletim','mini'):''}<button class="mini" data-edit="${row.id}">Editar</button><button class="mini danger" data-delete="${row.id}" data-name="${esc(row.nome)}">Excluir</button></div></td></tr>`).join('')||`<tr><td colspan="${m.cols.length+1}">Nenhum registro encontrado.</td></tr>`}</tbody></table></div><div class="pagination"><span>${count} registro(s) · Página ${s.page} de ${pages}</span><div><button class="mini" data-page="${s.page-1}" ${s.page<=1?'disabled':''}>← Anterior</button> <button class="mini" data-page="${s.page+1}" ${s.page>=pages?'disabled':''}>Próxima →</button></div></div><dialog id="record-dialog"></dialog>`}
-function fieldInput(f,t,type,row,courses){let input;if(type==='curso')input=`<select name="${f}" required><option value="">Selecione uma formação</option>${courses.map(c=>`<option value="${c.id}" ${row[f]===c.id?'selected':''}>${esc(c.nome)}</option>`).join('')}</select>`;else if(type==='status')input=`<select name="${f}" required>${['Matriculada','Trancada','Concluída'].map(s=>`<option ${row[f]===s?'selected':''}>${s}</option>`).join('')}</select>`;else if(type==='textarea')input=`<textarea name="${f}" required minlength="10" maxlength="2000" rows="4">${esc(row[f])}</textarea>`;else if(type==='nota')input=`<input name="${f}" type="number" min="0" max="10" step="0.01" value="${esc(row[f])}" placeholder="Não lançada">`;else if(type==='inteiro')input=`<input name="${f}" type="number" min="0" max="1000" step="1" required value="${esc(row[f]??0)}">`;else if(type==='uuid')input=`<input name="${f}" maxlength="36" value="${esc(row[f])}" placeholder="Código fornecido pela estudante"><button type="button" class="button secondary small" id="buscar-conta">Buscar conta</button><small id="conta-feedback" role="status">Cole o código para preencher o nome e conferir o e-mail. Somente uma matrícula por conta.</small>`;else input=`<input name="${f}" required minlength="2" maxlength="${type}" value="${esc(row[f])}">`;return `<label>${t}${input}</label>`}
-function validateRecord(m,form){const data={},f=new FormData(form);for(const [key,label,type] of m.fields){const value=String(f.get(key)??'').trim();if(type==='nota'){if(!value){data[key]=null;continue}const n=Number(value);if(!Number.isFinite(n)||n<0||n>10)throw new Error(label+': informe uma nota de 0 a 10.');data[key]=n}else if(type==='inteiro'){const n=Number(value);if(!value||!Number.isInteger(n)||n<0||n>1000)throw new Error(label+': informe um número inteiro de 0 a 1000.');data[key]=n}else if(type==='uuid'){if(value&&!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value))throw new Error('Código da conta inválido. Copie o código do portal da estudante.');data[key]=value||null}else if(type==='curso'){const n=Number(value);if(!Number.isSafeInteger(n)||n<1)throw new Error('Selecione uma formação.');data[key]=n}else if(type==='status'){if(!['Matriculada','Trancada','Concluída'].includes(value))throw new Error('Selecione uma situação válida.');data[key]=value}else{const min=type==='textarea'?10:2,max=type==='textarea'?2000:type;if(value.length<min||value.length>max)throw new Error(label+': informe de '+min+' a '+max+' caracteres.');data[key]=value}}if('faltas' in data&&data.faltas>data.aulas)throw new Error('As faltas não podem ultrapassar o total de aulas ministradas.');return data}
+function fieldInput(f,t,type,row,courses){let input;if(type==='opcao'){input=`<select name="${f}" required><option value="">Selecione uma opção</option>${opcoesCadastro[f].map(v=>`<option value="${esc(v)}" ${row[f]===v?'selected':''}>${esc(v)}</option>`).join('')}</select>`}else if(type==='curso')input=`<select name="${f}" required><option value="">Selecione uma formação</option>${courses.map(c=>`<option value="${c.id}" ${String(row[f])===String(c.id)?'selected':''}>${esc(c.nome)}</option>`).join('')}</select>`;else if(type==='status')input=`<select name="${f}" required>${['Matriculada','Trancada','Concluída'].map(s=>`<option ${row[f]===s?'selected':''}>${s}</option>`).join('')}</select>`;else if(type==='textarea')input=`<textarea name="${f}" required minlength="10" maxlength="2000" rows="4">${esc(row[f])}</textarea>`;else if(type==='nota')input=`<input name="${f}" type="number" min="0" max="10" step="0.01" value="${esc(row[f])}" placeholder="Não lançada">`;else if(type==='inteiro')input=`<input name="${f}" type="number" min="0" max="1000" step="1" required value="${esc(row[f]??0)}">`;else if(type==='uuid')input=`<input name="${f}" maxlength="36" value="${esc(row[f])}" placeholder="Código fornecido pela estudante"><button type="button" class="button secondary small" id="buscar-conta">Buscar conta</button><small id="conta-feedback" role="status">Cole o código para preencher o nome e conferir o e-mail. Somente uma matrícula por conta.</small>`;else input=`<input name="${f}" required minlength="2" maxlength="${type}" value="${esc(row[f])}">`;return `<label>${t}${input}</label>`}
+function validateRecord(m,form){const data={},f=new FormData(form);for(const [key,label,type] of m.fields){const value=String(f.get(key)??'').trim();if(type==='opcao'){if(!opcoesCadastro[key].includes(value))throw new Error(label+': selecione uma opção válida.');data[key]=value}else if(type==='nota'){if(!value){data[key]=null;continue}const n=Number(value);if(!Number.isFinite(n)||n<0||n>10||!/^\d+(\.\d{1,2})?$/.test(value))throw new Error(label+': informe uma nota de 0 a 10.');data[key]=n}else if(type==='inteiro'){const n=Number(value);if(!value||!Number.isInteger(n)||n<0||n>1000)throw new Error(label+': informe um número inteiro de 0 a 1000.');data[key]=n}else if(type==='uuid'){if(value&&!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value))throw new Error('Código da conta inválido. Copie o código do portal da estudante.');data[key]=value||null}else if(type==='curso'){const n=Number(value);if(!Number.isSafeInteger(n)||n<1)throw new Error('Selecione uma formação.');data[key]=n}else if(type==='status'){if(!['Matriculada','Trancada','Concluída'].includes(value))throw new Error('Selecione uma situação válida.');data[key]=value}else{const min=type==='textarea'?10:2,max=type==='textarea'?2000:type;if(value.length<min||value.length>max)throw new Error(label+': informe de '+min+' a '+max+' caracteres.');data[key]=value}}if('faltas' in data&&data.faltas>data.aulas)throw new Error('As faltas não podem ultrapassar o total de aulas ministradas.');return data}
 async function recordDialog(k,id){const m=modules[k],d=document.querySelector('#record-dialog');let row={};d.innerHTML='<p class="loading">Carregando formulário...</p>';d.showModal();try{if(id)row=await consultar('registro',{tabela:k,id});}catch(e){d.close();throw e}if(!d.isConnected||!d.open)return;const courses=k==='cursos'?[]:cursosDaLista;const fields=k==='fadas'?[m.fields.find(f=>f[0]==='user_id'),...m.fields.filter(f=>f[0]!=='user_id')]:m.fields;d.innerHTML=`<form id="record-form"><span class="eyebrow">REGISTRO ACADÊMICO</span><h2>${id?'Editar':'Cadastrar'} ${m.singular}</h2><div id="form-error"></div>${fields.map(([f,t,type])=>fieldInput(f,t,type,row,courses)).join('')}<div class="actions"><button type="button" class="button secondary" id="cancel">Cancelar</button><button class="button">Salvar registro</button></div></form>`;d.querySelector('#cancel').onclick=()=>d.close();if(k==='fadas')bindBuscarConta(d,id);d.querySelector('form').onsubmit=async e=>{e.preventDefault();const form=e.currentTarget,button=form.querySelector('button:not([type])');button.disabled=true;try{const data=validateRecord(m,form);await enviar(id?'editar':'cadastrar',{tabela:k,id:id||'',...data});d.close();flash='Registro salvo com sucesso.';render()}catch(e){const error=d.querySelector('#form-error');error.innerHTML=notice(err(e));error.scrollIntoView({block:'nearest'});button.disabled=false}}}
 function bindBuscarConta(dialog,id) {
   const form = dialog.querySelector('form');

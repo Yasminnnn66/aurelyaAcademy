@@ -42,3 +42,7 @@ A versão atual fixa as funções Vercel em São Paulo (gru1), reutiliza catálo
 ## Boletim e grimório pessoal
 
 O resultado acadêmico é calculado em `src/boletim.js`, sem coluna extra no banco: média das duas notas arredondada a duas casas; frequência mínima de 75%; média a partir de 7,0 aprovada, de 5,0 a 6,99 em exame, abaixo de 5,0 reprovada. Frequência abaixo de 75% reprova. Sem duas notas ou aulas, aguarda avaliações; matrícula trancada não é avaliada. Resultado atual, não histórico de exame. O grimório descreve a afinidade e sugere técnicas e áreas de estudo de acordo com a formação, sem afirmar que foram dominadas. A descrição da formação vem do banco pelo PHP. As regras são fictícias, adotadas para o projeto.
+
+## Cadastro guiado e painel de indicadores
+
+Os campos tipo de fada, reino, afinidade mágica e área de curso têm opções fixas no formulário, verificadas novamente em PHP por `in_array`. Reino também é selecionado no cadastro de mentoras. A formação continua vindo do banco. Foram mantidos os valores existentes e não há restrição artificial entre espécie e afinidade. O dashboard usa barras horizontais (formações, afinidades e espécies), colunas (reinos), rosca (matrículas) e barra empilhada (resultado acadêmico), com números e legendas. Os gráficos usam HTML/CSS e JavaScript simples, sem biblioteca adicional; a mesma consulta PHP retorna as informações necessárias. As notas aceitam até duas casas decimais, de 0 a 10. Não foi necessária alteração de tabela.

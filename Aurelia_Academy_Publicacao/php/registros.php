@@ -7,6 +7,13 @@ const CAMPOS = [
         'status'=>'status', 'nota1'=>'nota', 'nota2'=>'nota', 'aulas'=>'inteiro', 'faltas'=>'inteiro', 'user_id'=>'uuid']
 ];
 
+const OPCOES = [
+    'especie' => ['Fada alquimista', 'Fada da aurora', 'Fada das flores', 'Fada do fogo', 'Fada do vento', 'Fada elemental', 'Fada estelar', 'Fada guardiã', 'Fada lunar', 'Fada silvestre'],
+    'reino' => ['Bosque de Verdelume', 'Ilhas Celestes', 'Montes de Cindral', 'Reino das Brumas', 'Reino de Astralis', 'Reino de Lúmen', 'Vale de Aurelia'],
+    'afinidade' => ['Água', 'Constelações', 'Elixires', 'Escudos mágicos', 'Essências', 'Fogo', 'Luz', 'Luz das estrelas', 'Plantas', 'Proteção de portais', 'Raízes antigas', 'Runas antigas', 'Terra', 'Vento'],
+    'area' => ['Alquimia', 'Cosmos', 'Elementos', 'Feitiços', 'Natureza', 'Proteção']
+];
+
 function texto(array $dados, string $campo): string {
     $valor = $dados[$campo] ?? '';
     if (!is_string($valor)) throw new RuntimeException('Campo inválido: ' . $campo, 400);
@@ -29,6 +36,9 @@ function validar(string $tabela, array $dados): array {
     $valores = [];
     foreach (CAMPOS[$tabela] as $campo => $tipo) {
         $v = texto($dados, $campo);
+        if (isset(OPCOES[$campo]) && !in_array($v, OPCOES[$campo], true)) {
+            throw new RuntimeException('Selecione uma opção válida para ' . $campo . '.', 400);
+        }
         if (is_int($tipo)) {
             $min = $campo === 'descricao' ? 10 : 2;
             if (mb_strlen($v) < $min || mb_strlen($v) > $tipo) {
@@ -161,7 +171,7 @@ function buscarConta(PDO $pdo, string $codigo): array {
 
 function dadosDashboard(PDO $pdo): array {
     return [
-        'fadas'=>executar($pdo,'SELECT id,reino,curso_id,status FROM public.fadas')->fetchAll(),
+        'fadas'=>executar($pdo,'SELECT id,reino,especie,afinidade,curso_id,status,nota1,nota2,aulas,faltas FROM public.fadas')->fetchAll(),
         'cursos'=>catalogo($pdo),
         'mentoras'=>executar($pdo,'SELECT id FROM public.mentoras')->fetchAll()
     ];

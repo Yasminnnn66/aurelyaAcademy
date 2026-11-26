@@ -33,3 +33,7 @@ Em transação revertida: a consulta por UUID confirmado retornou uma linha para
 ## Resultado acadêmico e grimório
 
 Testes unitários das funções de cálculo: média 7 e frequência 75 = aprovada; 6,99 e 5 com frequência suficiente = exame; 4,99 = reprovada; frequência 74,99 com média 9 = reprovada; nota ou frequência ausente = aguardando avaliações; trancada = não avaliada; concluída com média 9 e frequência 100 = aprovada. Média de 10 e 7,97 = 8,99; média com nota nula = nula; média 6,99 e 7 = 7,00. Testes executados no código das funções. Teste visual autenticado no navegador ainda pendente.
+
+## Cadastro guiado
+
+Verificar no navegador: novo cadastro exige escolha de espécie, reino, afinidade e curso; edição preserva a opção existente; mentoras selecionam reino; cursos selecionam área; notas com mais de duas casas ou fora de 0–10 e faltas acima de aulas são rejeitadas. PHP rejeita valores fora das listas mesmo em requisições manipuladas. Conferir totais e gráficos do dashboard. Testes visuais e autenticados pendentes.

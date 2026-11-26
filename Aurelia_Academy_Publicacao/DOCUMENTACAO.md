@@ -151,3 +151,7 @@ Foram acrescentados 60 registros fictícios, mantendo os 10 originais. A distrib
 ## Atualização do boletim: resultado e perfil mágico
 
 A situação da matrícula permanece independente do resultado acadêmico. `mediaAcademica` calcula a média arredondada a duas casas, `resultadoAcademico` usa as regras fictícias (frequência mínima 75%, aprovação média >=7, exame >=5 e <7, reprovação média <5 ou frequência <75%; sem dados completos aguarda avaliações; trancada não avaliada). O resultado é calculado, não persistido; ainda não há lançamento de nota de exame. `perfilMagico` usa a afinidade e o nome da formação para apresentar técnicas sugeridas e áreas de estudo. A descrição da formação vem de cursos.descricao, consultada no mesmo JOIN do boletim. Não há nova tabela, mudança de permissões ou requisição adicional. As sugestões não são certificados de habilidades. Ambas as visualizações (secretaria e estudante) usam a mesma função studentReport.
+
+## Cadastro guiado e dashboard ampliado
+
+Listas oficiais: 10 espécies, 7 reinos, 14 afinidades e 6 áreas. O formulário usa select e required; o PHP valida as opções com in_array e mantém as verificações de notas, faltas, identificadores, textos, vínculo e situação. O banco continua com suas restrições de integridade anteriores. O dashboard apresenta contagem por curso, reino, espécie e afinidade, distribuição de matrículas e resultados acadêmicos calculados com as mesmas regras do boletim. Usa os dados retornados em uma requisição e CSS para desenhar gráficos. Nenhuma biblioteca de gráficos foi instalada.
