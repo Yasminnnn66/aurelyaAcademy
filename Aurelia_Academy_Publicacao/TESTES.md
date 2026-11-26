@@ -29,3 +29,7 @@ Não publique senhas, e-mails reais, tokens ou códigos de conta nas capturas. O
 ## Consulta de conta — teste de banco adicional
 
 Em transação revertida: a consulta por UUID confirmado retornou uma linha para administrador; UUID inexistente retornou zero; identidade comum recebeu 42501; anon não tem USAGE no schema privado; authenticated não tem SELECT direto em auth.users. Nenhum dado pessoal foi exportado. Teste visual de preenchimento ainda pendente.
+
+## Resultado acadêmico e grimório
+
+Testes unitários das funções de cálculo: média 7 e frequência 75 = aprovada; 6,99 e 5 com frequência suficiente = exame; 4,99 = reprovada; frequência 74,99 com média 9 = reprovada; nota ou frequência ausente = aguardando avaliações; trancada = não avaliada; concluída com média 9 e frequência 100 = aprovada. Média de 10 e 7,97 = 8,99; média com nota nula = nula; média 6,99 e 7 = 7,00. Testes executados no código das funções. Teste visual autenticado no navegador ainda pendente.

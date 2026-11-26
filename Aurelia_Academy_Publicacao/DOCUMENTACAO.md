@@ -147,3 +147,7 @@ O campo código da conta foi movido ao início do formulário de fadas. Buscar c
 ## Base de demonstração ampliada
 
 Foram acrescentados 60 registros fictícios, mantendo os 10 originais. A distribuição por formação e reino, situações, notas e frequência são exemplos para apresentação. Os novos registros não possuem user_id; não são novas contas Auth. O portal utiliza o user_id da sessão verificada, com RLS, para consultar apenas o próprio boletim. A visualização individual ganhou barras das duas avaliações e o dashboard uma distribuição por reino e situação, calculadas com os dados já retornados pelo PHP, sem consultas extras.
+
+## Atualização do boletim: resultado e perfil mágico
+
+A situação da matrícula permanece independente do resultado acadêmico. `mediaAcademica` calcula a média arredondada a duas casas, `resultadoAcademico` usa as regras fictícias (frequência mínima 75%, aprovação média >=7, exame >=5 e <7, reprovação média <5 ou frequência <75%; sem dados completos aguarda avaliações; trancada não avaliada). O resultado é calculado, não persistido; ainda não há lançamento de nota de exame. `perfilMagico` usa a afinidade e o nome da formação para apresentar técnicas sugeridas e áreas de estudo. A descrição da formação vem de cursos.descricao, consultada no mesmo JOIN do boletim. Não há nova tabela, mudança de permissões ou requisição adicional. As sugestões não são certificados de habilidades. Ambas as visualizações (secretaria e estudante) usam a mesma função studentReport.

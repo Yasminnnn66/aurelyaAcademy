@@ -142,10 +142,10 @@ function excluir(PDO $pdo, string $tabela, int $id): array {
 function boletim(PDO $pdo, string $campo, $valor): ?array {
     // O campo é escolhido no servidor, não vem de um formulário.
     if (!in_array($campo, ['id','user_id'], true)) throw new RuntimeException('Filtro inválido.', 400);
-    $linha = executar($pdo, "SELECT f.*, c.nome AS curso_nome FROM public.fadas f JOIN public.cursos c ON c.id=f.curso_id WHERE f.$campo = :valor", ['valor'=>$valor])->fetch();
+    $linha = executar($pdo, "SELECT f.*, c.nome AS curso_nome, c.descricao AS curso_descricao FROM public.fadas f JOIN public.cursos c ON c.id=f.curso_id WHERE f.$campo = :valor", ['valor'=>$valor])->fetch();
     if (!$linha) return null;
-    $linha['cursos'] = ['nome'=>$linha['curso_nome']];
-    unset($linha['curso_nome']);
+    $linha['cursos'] = ['nome'=>$linha['curso_nome'],'descricao'=>$linha['curso_descricao']];
+    unset($linha['curso_nome'],$linha['curso_descricao']);
     return $linha;
 }
 

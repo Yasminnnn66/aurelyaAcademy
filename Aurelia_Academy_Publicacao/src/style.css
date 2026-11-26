@@ -131,3 +131,20 @@ dialog[open]{animation:page-arrive .2s ease-out}
 
 /* Desempenho acadêmico e distribuição por reino, sem bibliotecas adicionais. */
 .grade-bars{margin:1rem 0 1.5rem}.realm-dashboard{grid-column:1/-1}.realm-dashboard .bar-row{margin-top:.9rem}.status-track{margin-bottom:.7rem}
+
+/* Boletim: situação de matrícula legível, resultado e grimório. */
+.student-report .student-stats{grid-template-columns:repeat(auto-fit,minmax(min(100%,168px),1fr))}
+.student-report .student-stats .stat{min-width:0;padding:clamp(14px,2vw,24px)}
+.student-report .student-stats .stat strong.student-status{font-family:inherit;font-size:clamp(15px,1.5vw,20px);line-height:1.35;white-space:nowrap;overflow-wrap:normal;word-break:normal;letter-spacing:0;font-weight:600}
+.student-report .student-stats .stat strong:not(.student-status){font-size:clamp(26px,3vw,38px)}
+.academic-result{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center;border-left:3px solid var(--result-color,#b9a5d5);background:linear-gradient(110deg,#222c3d,#171f30);padding:22px 26px}
+.academic-result h2{font-size:clamp(1.9rem,3vw,2.7rem);color:var(--result-color,#b9a5d5);margin:5px 0 8px;line-height:1.15}
+.academic-result p{margin:0}.academic-result .eyebrow{color:var(--muted);font-size:10px}
+.result-passed{--result-color:#a7d9bc}.result-exam{--result-color:#e4c486}.result-failed{--result-color:#f1a6b0}.result-pending{--result-color:#c4b3e3}
+.result-criteria{border-left:1px solid #d9c39733;padding-left:20px;display:grid;gap:8px}.result-criteria strong{color:var(--gold);font-size:13px}.result-criteria small{color:var(--muted);line-height:1.7}
+.student-report .student-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.magic-profile{grid-column:1/-1;background:radial-gradient(ellipse at 12% 0,#3b31514d,transparent 55%),linear-gradient(120deg,#1c2838,#171f30)}
+.magic-heading{display:flex;align-items:center;gap:16px;margin-bottom:22px}.magic-heading img{width:58px;height:58px;object-fit:contain;filter:drop-shadow(0 0 9px #d9c39744)}.magic-heading h3{margin:4px 0;font-size:clamp(1.7rem,3vw,2.4rem)}.magic-heading p{margin:0;color:var(--muted)}
+.magic-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}.magic-grid>div{min-width:0;border:1px solid #d9c39730;padding:20px;background:#121a294d}.magic-grid small{color:var(--gold);font-size:12px}.magic-grid h3{margin:8px 0 12px;overflow-wrap:anywhere}.magic-grid h4{font-size:13px;color:var(--gold);margin:20px 0 12px}.magic-grid p{font-size:14px;line-height:1.65;overflow-wrap:anywhere}
+.spell-list{display:grid;gap:10px}.spell-list>div{border-left:2px solid #a98ac9;padding:9px 12px;background:#332a444d}.spell-list strong{color:#e5c8f2;font-size:14px}.spell-list p{margin:5px 0 0}.magic-topics{display:flex;flex-wrap:wrap;gap:8px}.magic-topics span{border:1px solid #c2a9df55;background:#3c30564d;padding:6px 10px;font-size:12px;color:#e3d3f1;overflow-wrap:anywhere}.magic-profile>.report-hint{margin:18px 0 0}
+@media(max-width:850px){.student-report .student-grid,.magic-grid,.academic-result{grid-template-columns:minmax(0,1fr)}.result-criteria{border-left:0;border-top:1px solid #d9c39733;padding:14px 0 0}}

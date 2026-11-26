@@ -38,3 +38,7 @@ A versão atual fixa as funções Vercel em São Paulo (gru1), reutiliza catálo
 ## Base de demonstração ampliada
 
 `supabase/estudantes_demonstracao.sql` insere 60 fadas fictícias com notas, presenças e situações variadas, sem criar contas de autenticação. Já está incluído no schema de nova instalação e aplicado ao banco publicado. O script não sobrescreve nomes existentes. O boletim continua individual; a secretaria deve conferir a identidade antes de vincular uma conta real a um registro, e não deve atribuir notas fictícias a uma pessoa real.
+
+## Boletim e grimório pessoal
+
+O resultado acadêmico é calculado em `src/boletim.js`, sem coluna extra no banco: média das duas notas arredondada a duas casas; frequência mínima de 75%; média a partir de 7,0 aprovada, de 5,0 a 6,99 em exame, abaixo de 5,0 reprovada. Frequência abaixo de 75% reprova. Sem duas notas ou aulas, aguarda avaliações; matrícula trancada não é avaliada. Resultado atual, não histórico de exame. O grimório descreve a afinidade e sugere técnicas e áreas de estudo de acordo com a formação, sem afirmar que foram dominadas. A descrição da formação vem do banco pelo PHP. As regras são fictícias, adotadas para o projeto.
