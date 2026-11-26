@@ -36,6 +36,16 @@ function validar(string $tabela, array $dados): array {
     $valores = [];
     foreach (CAMPOS[$tabela] as $campo => $tipo) {
         $v = texto($dados, $campo);
+        // Nomes e especialidades não podem conter números, símbolos ou só espaços.
+        if (in_array($campo, ['nome','especialidade'], true)) {
+            $v = preg_replace('/ +/', ' ', $v);
+            if (!preg_match('/^\p{L}+(?: +\p{L}+)*$/uD', $v)) {
+                throw new RuntimeException('O campo ' . $campo . ' deve conter apenas letras e espaços entre palavras.', 400);
+            }
+        }
+        if ($campo === 'descricao' && !preg_match('/\p{L}/u', $v)) {
+            throw new RuntimeException('Informe um texto válido para a descrição.', 400);
+        }
         if (isset(OPCOES[$campo]) && !in_array($v, OPCOES[$campo], true)) {
             throw new RuntimeException('Selecione uma opção válida para ' . $campo . '.', 400);
         }
@@ -144,7 +154,15 @@ function salvar(PDO $pdo, string $tabela, array $dados, bool $editar): array {
 }
 
 function excluir(PDO $pdo, string $tabela, int $id): array {
-    $linha = executar($pdo, "DELETE FROM public.$tabela WHERE id = :id RETURNING id", ['id'=>$id])->fetch();
+    try {
+        $linha = executar($pdo, "DELETE FROM public.$tabela WHERE id = :id RETURNING id", ['id'=>$id])->fetch();
+    } catch (PDOException $e) {
+        // A chave estrangeira impede a exclusão de cursos em uso.
+        if ($tabela === 'cursos' && (string)$e->getCode() === '23503') {
+            throw new RuntimeException('Não é possível excluir este curso: existem estudantes ou mentoras vinculadas.', 400);
+        }
+        throw $e;
+    }
     if (!$linha) throw new RuntimeException('Registro não encontrado.', 404);
     return $linha;
 }

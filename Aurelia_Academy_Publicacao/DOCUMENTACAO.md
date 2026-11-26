@@ -155,3 +155,7 @@ A situação da matrícula permanece independente do resultado acadêmico. `medi
 ## Cadastro guiado e dashboard ampliado
 
 Listas oficiais: 10 espécies, 7 reinos, 14 afinidades e 6 áreas. O formulário usa select e required; o PHP valida as opções com in_array e mantém as verificações de notas, faltas, identificadores, textos, vínculo e situação. O banco continua com suas restrições de integridade anteriores. O dashboard apresenta contagem por curso, reino, espécie e afinidade, distribuição de matrículas e resultados acadêmicos calculados com as mesmas regras do boletim. Usa os dados retornados em uma requisição e CSS para desenhar gráficos. Nenhuma biblioteca de gráficos foi instalada.
+
+## Reforço das validações de texto
+
+Nomes e especialidades: letras Unicode e espaços entre palavras, com trim e normalização de espaços repetidos; mínimo de dois caracteres e limites anteriores. A descrição permite pontuação e números, mas exige ao menos uma letra e comprimento de 10 a 2000. As listas de opções, notas, aulas, faltas e vínculos mantêm suas validações. O formulário de criação de conta também valida o nome; a autenticação continua no Supabase. O PHP trata a violação de FK ao excluir um curso e informa que existem estudantes ou mentoras vinculadas. Nenhum registro existente foi alterado.

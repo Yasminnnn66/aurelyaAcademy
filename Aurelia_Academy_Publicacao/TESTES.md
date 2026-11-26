@@ -37,3 +37,7 @@ Testes unitários das funções de cálculo: média 7 e frequência 75 = aprovad
 ## Cadastro guiado
 
 Verificar no navegador: novo cadastro exige escolha de espécie, reino, afinidade e curso; edição preserva a opção existente; mentoras selecionam reino; cursos selecionam área; notas com mais de duas casas ou fora de 0–10 e faltas acima de aulas são rejeitadas. PHP rejeita valores fora das listas mesmo em requisições manipuladas. Conferir totais e gráficos do dashboard. Testes visuais e autenticados pendentes.
+
+## Testes de validação de nomes
+
+A regra JavaScript foi testada com 13 exemplos: nomes com espaços e acentos, espaços repetidos, nomes de cursos, espaços isolados, tabulações, números, símbolos e emoji. Todos os resultados esperados passaram. Verificar também o envio pelo PHP e a exclusão de curso vinculado no navegador autenticado; a chave estrangeira já impede essa exclusão. A criação de conta tem validação de nome no formulário, não uma nova restrição na tabela de autenticação.
