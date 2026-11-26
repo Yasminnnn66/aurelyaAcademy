@@ -6,7 +6,7 @@
     <linearGradient id="janelas" x1="0" x2="0" y2="1"><stop stop-color="#ffe7ad"/><stop offset="1" stop-color="#d9a86e"/></linearGradient>
     <radialGradient id="neblina"><stop stop-color="#8390bc" stop-opacity=".36"/><stop offset="1" stop-color="#8390bc" stop-opacity="0"/></radialGradient>
     <filter id="brilho"><feGaussianBlur stdDeviation="14"/></filter>
-  </defs>
+  <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#67779a" stop-opacity=".4"/><stop offset="1" stop-color="#0b1428" stop-opacity=".2"/></linearGradient><radialGradient id="starGlow"><stop stop-color="#fff3c9" stop-opacity=".7"/><stop offset="1" stop-color="#fff3c9" stop-opacity="0"/></radialGradient></defs>
   <ellipse cx="325" cy="270" rx="270" ry="240" fill="url(#ceu)" opacity=".8"/>
   <circle cx="398" cy="157" r="92" fill="#e5defd" opacity=".24" filter="url(#brilho)"/>
   <circle cx="398" cy="157" r="78" fill="url(#lua)"/>
@@ -37,4 +37,4 @@
     <path d="M0 510h660v50H0z"/>
   </g>
   <g fill="#ebd7aa"><circle cx="197" cy="466" r="2"/><circle cx="245" cy="490" r="1.5"/><circle cx="478" cy="464" r="2"/><circle cx="522" cy="490" r="1.5"/></g>
-</svg>
+<g fill="none" stroke="#9faacb" stroke-opacity=".28" stroke-width=".7"><path d="M111 83 178 150 236 140 270 55M528 77 550 142 579 196 485 262"/><ellipse cx="398" cy="157" rx="108" ry="104" stroke-dasharray="1 7"/></g><path d="M319 465q40-7 75 0l-30 9 50 9-98 9 49 11-78 15 140 11-185 21h228l-50-23 19-13-55-12 30-12-54-14 15-7Z" fill="url(#water)"/><g fill="none" stroke="#070f20" stroke-linecap="round"><path d="M0 560Q40 435 29 278Q28 207 0 159M28 326Q65 290 96 236M27 287Q5 242 0 230M34 408Q80 371 102 326M660 560Q620 425 632 281Q636 204 660 158M631 329Q600 280 561 240M628 398Q585 366 558 321" stroke-width="10"/><path d="M96 236q-13-32-8-55m8 55 29-19M102 326l24-38m-24 38 35-10M561 240l-21-31m21 31-36-4M558 321l-22-29m22 29-36-7" stroke-width="4"/></g><g fill="#fff1bc"><circle cx="105" cy="421" r="1.4"/><circle cx="136" cy="393" r="1.1"/><circle cx="545" cy="405" r="1.4"/><circle cx="590" cy="438" r="1.5"/><circle cx="114" cy="487" r="1.1"/></g></svg>
