@@ -30,3 +30,7 @@ Universidade fictícia de fadas, projeto acadêmico de Desenvolvimento Web. Auto
 
 ## Demonstração
 A secretaria apresenta quatro indicadores (estudantes, formações, mentoras e reinos), distribuição por curso e situação. A base inicial contém 10 fadas, 6 cursos, 8 mentoras e 7 reinos. A área de estudante só exibe sua própria matrícula quando vinculada. A prévia Boletim na secretaria permite demonstrar sem alterar permissões. O projeto não contém senhas, tokens ou chaves secretas. 
+
+## Melhoria de desempenho e vínculo de matrícula
+
+A versão atual fixa as funções Vercel em São Paulo (gru1), reutiliza catálogo/conselho por até 60 segundos na memória do navegador, limpa o cache após alterações e reaproveita as formações da listagem nos formulários. A ação `portal_inicial` reúne autorização e dados da primeira tela do portal em uma requisição. Para vincular uma estudante, cole o UUID em Registro de Fadas > Novo cadastro > Buscar conta: o PHP verifica se a conta está confirmada, retorna nome e e-mail para conferência e impede vínculo duplicado. Os dados acadêmicos e a confirmação do cadastro continuam sob responsabilidade da secretaria. A função SQL fica em schema privado; `schema.sql` já inclui a função. Em instalação anterior, aplique somente `consulta_conta.sql` (já aplicada no projeto publicado). Não há acesso direto do cliente à tabela auth.users.

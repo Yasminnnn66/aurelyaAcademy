@@ -17,7 +17,7 @@ try {
     if (!in_array($metodo,['GET','POST'],true)) throw new RuntimeException('Método não permitido.',405);
     $dados = $metodo === 'POST' ? $_POST : $_GET;
     $acao = texto($dados, 'acao');
-    $leituras = ['catalogo','conselho','admin','meu_boletim','dashboard','boletim','listar','registro'];
+    $leituras = ['catalogo','conselho','admin','meu_boletim','dashboard','boletim','listar','registro','buscar_conta','portal_inicial'];
     $escritas = ['cadastrar','editar','excluir'];
     if (!in_array($acao, array_merge($leituras,$escritas), true)) throw new RuntimeException('Ação inválida.',400);
     if (in_array($acao, $leituras, true) && $metodo !== 'GET') {
@@ -29,7 +29,7 @@ try {
     $id = in_array($acao, ['catalogo','conselho'], true) ? null : usuarioAutenticado();
     $pdo = conectar();
     aplicarPermissao($pdo, $id);
-    if (!in_array($acao,['catalogo','conselho','admin','meu_boletim'],true)) exigirAdmin($pdo,$id);
+    if (!in_array($acao,['catalogo','conselho','admin','meu_boletim','portal_inicial'],true)) exigirAdmin($pdo,$id);
 
     switch ($acao) {
         case 'catalogo': $resultado = catalogo($pdo); break;
@@ -39,16 +39,25 @@ try {
             unset($linha);
             break;
         case 'admin': $resultado = administrador($pdo,$id); break;
+        case 'portal_inicial':
+            if ($id === null) throw new RuntimeException('Entre na sua conta.',401);
+            $ehAdmin = administrador($pdo,$id);
+            $resultado = ['admin'=>$ehAdmin];
+            if ($ehAdmin) {
+                $resultado['dashboard'] = dadosDashboard($pdo);
+            } else {
+                $resultado['boletim'] = boletim($pdo,'user_id',$id);
+            }
+            break;
+        case 'buscar_conta':
+            $resultado = buscarConta($pdo, texto($dados,'codigo'));
+            break;
         case 'meu_boletim':
             if ($id === null) throw new RuntimeException('Entre na sua conta.',401);
             $resultado = boletim($pdo,'user_id',$id);
             break;
         case 'dashboard':
-            $resultado = [
-                'fadas'=>executar($pdo,'SELECT id,reino,curso_id,status FROM public.fadas')->fetchAll(),
-                'cursos'=>catalogo($pdo),
-                'mentoras'=>executar($pdo,'SELECT id FROM public.mentoras')->fetchAll()
-            ];
+            $resultado = dadosDashboard($pdo);
             break;
         case 'boletim':
             $resultado = boletim($pdo,'id',numeroId(texto($dados,'id')));

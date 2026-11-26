@@ -25,3 +25,7 @@ Preview dpl_B6utZunpEi95VSaySP9kCryCD2qx: / e /auth/confirm e /auth/auth-code-er
 5. Pesquise por parte do nome, filtre e avance página. Capture resultado.
 6. Tente nota 11 ou faltas > aulas; capture erro e verifique que não gravou.
 Não publique senhas, e-mails reais, tokens ou códigos de conta nas capturas. Os resultados de interface devem ser preenchidos após executar cada teste.
+
+## Consulta de conta — teste de banco adicional
+
+Em transação revertida: a consulta por UUID confirmado retornou uma linha para administrador; UUID inexistente retornou zero; identidade comum recebeu 42501; anon não tem USAGE no schema privado; authenticated não tem SELECT direto em auth.users. Nenhum dado pessoal foi exportado. Teste visual de preenchimento ainda pendente.

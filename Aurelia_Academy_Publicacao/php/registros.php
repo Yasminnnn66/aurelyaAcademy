@@ -103,6 +103,12 @@ function localizar(PDO $pdo, string $tabela, int $id): array {
 function salvar(PDO $pdo, string $tabela, array $dados, bool $editar): array {
     // A tabela já passou pela lista permitida no controlador.
     $valores = validar($tabela, $dados);
+    if ($tabela === 'fadas' && $valores['user_id'] !== null) {
+        $conta = buscarConta($pdo, $valores['user_id']);
+        if ($conta['matricula'] !== null && (!$editar || (int)$conta['matricula'] !== numeroId(texto($dados,'id')))) {
+            throw new RuntimeException('Esta conta já possui uma matrícula. Edite o registro existente.',400);
+        }
+    }
     // SQL explícito de cada CRUD, com placeholders iguais aos campos do formulário.
     if ($editar) {
         $valores['id'] = numeroId(texto($dados, 'id'));
@@ -141,4 +147,22 @@ function boletim(PDO $pdo, string $campo, $valor): ?array {
     $linha['cursos'] = ['nome'=>$linha['curso_nome']];
     unset($linha['curso_nome']);
     return $linha;
+}
+
+// Consulta de uma conta pelo código. A função privada também verifica o administrador.
+function buscarConta(PDO $pdo, string $codigo): array {
+    if (!preg_match('/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i', $codigo)) {
+        throw new RuntimeException('Código de conta inválido.', 400);
+    }
+    $conta = executar($pdo, 'SELECT nome, email, matricula FROM aurelia_private.buscar_conta(CAST(:codigo AS uuid))', ['codigo'=>$codigo])->fetch();
+    if (!$conta) throw new RuntimeException('Conta não encontrada ou e-mail ainda não confirmado.',404);
+    return $conta;
+}
+
+function dadosDashboard(PDO $pdo): array {
+    return [
+        'fadas'=>executar($pdo,'SELECT id,reino,curso_id,status FROM public.fadas')->fetchAll(),
+        'cursos'=>catalogo($pdo),
+        'mentoras'=>executar($pdo,'SELECT id FROM public.mentoras')->fetchAll()
+    ];
 }

@@ -28,5 +28,21 @@ async function requisicao(acao, dados, metodo) {
   if (!resposta.ok || json.error) throw json.error || new Error('Não foi possível concluir a operação.');
   return json.data;
 }
-export const consultar = (acao, dados = {}) => requisicao(acao, dados, 'GET');
-export const enviar = (acao, dados = {}) => requisicao(acao, dados, 'POST');
+// Apenas informações públicas ficam temporariamente em memória.
+const cachePublico = new Map();
+export function consultar(acao, dados = {}) {
+  if (!['catalogo','conselho'].includes(acao)) return requisicao(acao, dados, 'GET');
+  const item = cachePublico.get(acao);
+  if (item && Date.now() < item.expira) return item.promessa;
+  const promessa = requisicao(acao, dados, 'GET').catch(error => {
+    if (cachePublico.get(acao)?.promessa === promessa) cachePublico.delete(acao);
+    throw error;
+  });
+  cachePublico.set(acao, { promessa, expira: Date.now()+60000 });
+  return promessa;
+}
+export async function enviar(acao, dados = {}) {
+  const resultado = await requisicao(acao, dados, 'POST');
+  cachePublico.clear();
+  return resultado;
+}

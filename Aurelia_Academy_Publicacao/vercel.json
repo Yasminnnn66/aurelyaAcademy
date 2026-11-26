@@ -20,5 +20,8 @@
       "source": "/confirm",
       "destination": "/index.html"
     }
+  ],
+  "regions": [
+    "gru1"
   ]
 }
