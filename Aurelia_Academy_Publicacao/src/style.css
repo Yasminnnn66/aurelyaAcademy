@@ -85,3 +85,24 @@ dialog[open]{animation:page-arrive .2s ease-out}
 @media(max-width:700px){.enchanted-hero{min-height:670px;padding:285px 24px 64px}.enchanted-hero .castle{width:100%;height:390px;object-position:center top}.enchanted-hero .hero-art:after{background:linear-gradient(0deg,#0d1422 0%,#101827 44%,#101827b5 58%,transparent 83%)}.enchanted-hero .fairy{right:6%;top:140px;bottom:auto;width:140px}.enchanted-hero .moon-seal{right:5%;top:18px}.enchanted-hero h1{font-size:clamp(4.5rem,16vw,6.3rem)}.enchanted-hero .hero-copy p:not(.motto){max-width:100%}.hero-caption{display:none}.vale-section{grid-template-columns:1fr;gap:20px;padding:40px 0}.vale-illustration{min-height:220px}.study-section{padding:42px 0}.study-section .section-head h2{font-size:2.8rem}.footer-meta{margin:0;justify-items:start;flex-basis:100%}.fireflies i:nth-child(n+10){display:none}}
 .motion-paused *,.motion-paused *:before,.motion-paused *:after{animation:none!important;transition:none!important}.motion-paused .reveal{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+/* Ilustrações de referência fornecidas para a academia. */
+.enchanted-hero .fairy{width:clamp(115px,17vw,220px);right:10%;bottom:12%;opacity:.92;filter:drop-shadow(0 0 8px #f2dcbf88) drop-shadow(0 0 22px #d7b6f366)}
+.fairy-grove{min-height:340px;isolation:isolate;background:radial-gradient(ellipse,#55507155,transparent 70%)}
+.fairy-grove>img{position:relative;z-index:1;width:155px;max-height:300px;object-fit:contain;animation:fairy-flight 8s ease-in-out infinite;filter:drop-shadow(0 0 13px #f3d5ad55)}
+.fairy-grove .moon-seal{width:260px;opacity:.28}
+.founder-story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(24px,5vw,70px);padding:35px 0 55px}
+.founder-portrait{margin:0;min-width:0}
+.founder-frame{position:relative;isolation:isolate;min-height:400px;display:grid;place-items:center;overflow:hidden;border:1px solid #d9c39755;border-radius:48% 48% 3px 3px;background:radial-gradient(ellipse at 50% 42%,#564a6577 0,#242c40 44%,#111b2b 76%);outline:1px solid #d9c39722;outline-offset:6px}
+.founder-frame .moon-seal{width:80%;max-width:380px;opacity:.22;animation:orbit 100s linear infinite}
+.founder-frame .founder-image{position:relative;z-index:1;width:100%;height:auto;max-height:520px;object-fit:contain;border:0;border-radius:0;background:none;filter:drop-shadow(0 0 20px #e5bf9555);padding:15px;animation:fairy-flight 9s ease-in-out infinite}
+.founder-frame .founder-image[hidden]{display:none}
+.founder-fallback{position:absolute;inset:0;display:grid;place-items:center;z-index:0}
+.founder-fallback img{width:140px;max-width:40%;border:0;background:none}
+.founder-image:not([hidden])+.founder-fallback{display:none}
+.founder-portrait figcaption{padding:18px 5px;text-align:center;display:grid;gap:4px;color:var(--muted)}
+.founder-portrait figcaption strong{font:500 2rem var(--serif);color:var(--gold)}
+.founder-portrait figcaption span{font-size:12px;letter-spacing:.07em}
+.founder-portrait figcaption small{font-size:10px;opacity:.8}
+.founder-copy h2{font-size:clamp(2.4rem,4.2vw,4rem)}
+@media(max-width:700px){.founder-story{grid-template-columns:1fr;gap:28px}.founder-frame{min-height:300px}.founder-frame .founder-image{max-height:420px}.enchanted-hero .fairy{right:7%;top:145px;bottom:auto;width:115px}.fairy-grove{min-height:270px}.fairy-grove>img{max-height:235px;width:135px}}
