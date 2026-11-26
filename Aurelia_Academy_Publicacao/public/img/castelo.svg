@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 560" role="img" aria-label="Castelo encantado sob o luar">
+  <defs>
+    <radialGradient id="ceu"><stop stop-color="#475080"/><stop offset=".54" stop-color="#242f5b"/><stop offset="1" stop-color="#0c142d"/></radialGradient>
+    <radialGradient id="lua"><stop stop-color="#fff9e4"/><stop offset=".74" stop-color="#d2cde7"/><stop offset="1" stop-color="#aaa9cb"/></radialGradient>
+    <linearGradient id="torre" x1="0" x2="1" y2="1"><stop stop-color="#35416e"/><stop offset="1" stop-color="#10162f"/></linearGradient>
+    <linearGradient id="janelas" x1="0" x2="0" y2="1"><stop stop-color="#ffe7ad"/><stop offset="1" stop-color="#d9a86e"/></linearGradient>
+    <radialGradient id="neblina"><stop stop-color="#8390bc" stop-opacity=".36"/><stop offset="1" stop-color="#8390bc" stop-opacity="0"/></radialGradient>
+    <filter id="brilho"><feGaussianBlur stdDeviation="14"/></filter>
+  </defs>
+  <ellipse cx="325" cy="270" rx="270" ry="240" fill="url(#ceu)" opacity=".8"/>
+  <circle cx="398" cy="157" r="92" fill="#e5defd" opacity=".24" filter="url(#brilho)"/>
+  <circle cx="398" cy="157" r="78" fill="url(#lua)"/>
+  <circle cx="373" cy="137" r="17" fill="#a2a2c3" opacity=".2"/><circle cx="422" cy="178" r="23" fill="#a2a2c3" opacity=".15"/>
+  <g fill="#f7e8ca">
+    <circle cx="111" cy="83" r="2"/><circle cx="178" cy="150" r="1.5"/><circle cx="270" cy="55" r="1.5"/>
+    <circle cx="528" cy="77" r="2"/><circle cx="579" cy="196" r="1.5"/><circle cx="485" cy="262" r="2"/>
+    <path d="M236 132v15m-7-7h15M550 135v14m-7-7h14M138 237v12m-6-6h12" stroke="#e5d4b3" stroke-width="1.5"/>
+  </g>
+  <path d="M0 375L88 297l65 55 78-86 82 77 77-54 80 58 85-79 105 106v185H0z" fill="#1b2549"/>
+  <path d="M0 415l102-61 69 37 100-83 83 70 103-69 84 67 119-69v250H0z" fill="#111d3c"/>
+  <path d="M172 422h32V309h41V251l27-35 27 35v57h35V207l30-44 29 44v95h31v-68l25-33 24 33v91h36v97h32v112H172z" fill="url(#torre)" stroke="#7780aa" stroke-width="1.1"/>
+  <path d="M238 251l34-46 34 46M333 207l31-53 30 53M420 235l28-43 28 43" fill="#242e55" stroke="#9093bf" stroke-width="1.5"/>
+  <path d="M270 204v-30M364 153v-27M448 191v-31" stroke="#b9b1d3" stroke-width="2"/>
+  <path d="M270 174l27 7-27 7M364 126l28 7-28 7M448 160l25 6-25 7" fill="#b6a2db"/>
+  <path d="M199 322h34v100h-34zM304 300h30v123h-30zM391 306h30v116h-30zM477 344h25v78h-25z" fill="#1d284b"/>
+  <g fill="url(#janelas)" stroke="#e7d8bd" stroke-width=".7">
+    <path d="M261 278q11-17 22 0v30h-22z"/><path d="M350 229q14-20 27 0v35h-27z"/>
+    <path d="M437 276q11-16 22 0v30h-22z"/>
+    <path d="M215 351q8-12 16 0v20h-16z"/><path d="M312 348q8-12 16 0v20h-16z"/>
+    <path d="M396 350q8-12 16 0v20h-16z"/><path d="M482 366q7-11 14 0v18h-14z"/>
+  </g>
+  <path d="M342 423q22-32 45 0v93h-45z" fill="#0a1228"/>
+  <path d="M0 470q85-47 167-22t167 18q98-12 185-32t141 25v101H0z" fill="#0a142d"/>
+  <ellipse cx="330" cy="476" rx="260" ry="55" fill="url(#neblina)"/>
+  <g fill="#071127">
+    <path d="M0 527l28-84 28 84zM33 540l43-125 43 125zM100 544l32-92 32 92zM510 544l37-118 37 118zM559 542l40-133 40 133zM624 553l29-91 29 91z"/>
+    <path d="M0 510h660v50H0z"/>
+  </g>
+  <g fill="#ebd7aa"><circle cx="197" cy="466" r="2"/><circle cx="245" cy="490" r="1.5"/><circle cx="478" cy="464" r="2"/><circle cx="522" cy="490" r="1.5"/></g>
+</svg>
