@@ -18,7 +18,14 @@ function conectar(): PDO {
 function executar(PDO $pdo, string $sql, array $parametros = []): PDOStatement {
     $stmt = $pdo->prepare($sql);
     foreach ($parametros as $campo => $valor) {
-        $tipo = is_int($valor) ? PDO::PARAM_INT : ($valor === null ? PDO::PARAM_NULL : PDO::PARAM_STR);
+        // Escolhemos o tipo de cada valor antes de enviá-lo ao banco.
+        if (is_int($valor)) {
+            $tipo = PDO::PARAM_INT;
+        } elseif ($valor === null) {
+            $tipo = PDO::PARAM_NULL;
+        } else {
+            $tipo = PDO::PARAM_STR;
+        }
         $stmt->bindValue(':' . $campo, $valor, $tipo);
     }
     $stmt->execute();

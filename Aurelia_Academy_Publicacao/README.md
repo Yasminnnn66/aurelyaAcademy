@@ -66,3 +66,11 @@ A secretaria é administrativa. Novos usuários podem criar conta com nome, e-ma
 ## Portal da estudante e demonstração
 
 A conta comum recebe um código UUID no portal. A secretaria copia esse código para o campo opcional Código da conta no CRUD Fadas, associando a matrícula à conta correta. A estudante consulta apenas sua matrícula, duas notas, média, faltas e frequência; não pode editar. A secretaria pode usar o botão Boletim na lista de fadas para demonstrar a área sem sair da conta administrativa. Três estudantes fictícias têm notas e frequência de exemplo. Para uma instalação existente anterior a esta versão, execute uma única vez `supabase/atualizacao_portal.sql`; em uma instalação nova, execute somente `schema.sql`.
+
+## Confirmação de e-mail
+
+Em Authentication > URL Configuration, defina Site URL como `https://aurelia-academy-five.vercel.app/`. Autorize essa URL e a URL fixa de teste `https://aurelia-academy-git-adequacao-php-nathgamer36-3733.vercel.app/` em Redirect URLs. O cadastro e o botão Reenviar confirmação usam o endereço fixo da respectiva versão. Links expirados direcionam para o formulário de reenvio; o intervalo de 60 segundos da interface não elimina os limites de envio impostos pelo Supabase. O envio para destinatários externos pode exigir SMTP próprio. A confirmação continua obrigatória.
+
+## PHP para estudo
+
+`php/conexao.php` cria o PDO e executa SQL com `prepare`, `bindValue` e `execute`. `php/registros.php` valida os campos e contém INSERT/UPDATE explícitos para cada entidade, além da pesquisa, filtros, ordenação, paginação e exclusão. `api/dados.php` recebe GET/POST; `php/autenticacao.php` verifica a sessão no Supabase e restringe as permissões no PostgreSQL. As partes de autenticação e transação foram preservadas por segurança.

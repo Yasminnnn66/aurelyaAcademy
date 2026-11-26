@@ -101,15 +101,26 @@ function localizar(PDO $pdo, string $tabela, int $id): array {
 }
 
 function salvar(PDO $pdo, string $tabela, array $dados, bool $editar): array {
+    // A tabela já passou pela lista permitida no controlador.
     $valores = validar($tabela, $dados);
-    $campos = array_keys($valores);
+    // SQL explícito de cada CRUD, com placeholders iguais aos campos do formulário.
     if ($editar) {
-        $atribuicoes = [];
-        foreach ($campos as $campo) $atribuicoes[] = "$campo = :$campo";
         $valores['id'] = numeroId(texto($dados, 'id'));
-        $sql = "UPDATE public.$tabela SET " . implode(', ', $atribuicoes) . ' WHERE id = :id RETURNING id';
+        if ($tabela === 'cursos') {
+            $sql = 'UPDATE public.cursos SET nome=:nome, area=:area, descricao=:descricao WHERE id=:id RETURNING id';
+        } elseif ($tabela === 'mentoras') {
+            $sql = 'UPDATE public.mentoras SET nome=:nome, especialidade=:especialidade, reino=:reino, curso_id=:curso_id WHERE id=:id RETURNING id';
+        } else {
+            $sql = 'UPDATE public.fadas SET nome=:nome, especie=:especie, reino=:reino, afinidade=:afinidade, curso_id=:curso_id, status=:status, nota1=:nota1, nota2=:nota2, aulas=:aulas, faltas=:faltas, user_id=:user_id WHERE id=:id RETURNING id';
+        }
     } else {
-        $sql = "INSERT INTO public.$tabela (" . implode(', ', $campos) . ') VALUES (:' . implode(', :', $campos) . ') RETURNING id';
+        if ($tabela === 'cursos') {
+            $sql = 'INSERT INTO public.cursos (nome, area, descricao) VALUES (:nome, :area, :descricao) RETURNING id';
+        } elseif ($tabela === 'mentoras') {
+            $sql = 'INSERT INTO public.mentoras (nome, especialidade, reino, curso_id) VALUES (:nome, :especialidade, :reino, :curso_id) RETURNING id';
+        } else {
+            $sql = 'INSERT INTO public.fadas (nome, especie, reino, afinidade, curso_id, status, nota1, nota2, aulas, faltas, user_id) VALUES (:nome, :especie, :reino, :afinidade, :curso_id, :status, :nota1, :nota2, :aulas, :faltas, :user_id) RETURNING id';
+        }
     }
     $linha = executar($pdo, $sql, $valores)->fetch();
     if (!$linha) throw new RuntimeException('Registro não encontrado.', 404);

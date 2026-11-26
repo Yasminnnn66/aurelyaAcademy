@@ -20,7 +20,12 @@ try {
     $leituras = ['catalogo','conselho','admin','meu_boletim','dashboard','boletim','listar','registro'];
     $escritas = ['cadastrar','editar','excluir'];
     if (!in_array($acao, array_merge($leituras,$escritas), true)) throw new RuntimeException('Ação inválida.',400);
-    if (in_array($acao,$leituras,true) && $metodo !== 'GET' || in_array($acao,$escritas,true) && $metodo !== 'POST') throw new RuntimeException('Método não permitido.',405);
+    if (in_array($acao, $leituras, true) && $metodo !== 'GET') {
+        throw new RuntimeException('Método não permitido.', 405);
+    }
+    if (in_array($acao, $escritas, true) && $metodo !== 'POST') {
+        throw new RuntimeException('Método não permitido.', 405);
+    }
     $id = in_array($acao, ['catalogo','conselho'], true) ? null : usuarioAutenticado();
     $pdo = conectar();
     aplicarPermissao($pdo, $id);
