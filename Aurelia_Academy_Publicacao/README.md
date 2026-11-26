@@ -61,4 +61,8 @@ Abra o endereço que o Vite mostrar. Sem as variáveis, a página pública apres
 
 ## Escopo
 
-A secretaria é administrativa. Novos usuários podem criar conta com nome, e-mail e senha e acessar uma área pessoal de visitante. Isso não equivale a uma matrícula, nem concede acesso a registros acadêmicos. O nome é metadado de exibição, não autorização. Não há boletim, frequência ou pagamentos. Os registros iniciais são fictícios. O sistema utiliza RLS e autorização no banco, não apenas ocultação de telas. O pacote não contém senhas ou chaves secretas.
+A secretaria é administrativa. Novos usuários podem criar conta com nome, e-mail e senha e acessar uma área pessoal de visitante. Isso não equivale a uma matrícula, nem concede acesso a registros acadêmicos. O nome é metadado de exibição, não autorização. Há boletim e frequência; não há pagamentos. Os registros iniciais são fictícios. O sistema utiliza RLS e autorização no banco, não apenas ocultação de telas. O pacote não contém senhas ou chaves secretas.
+
+## Portal da estudante e demonstração
+
+A conta comum recebe um código UUID no portal. A secretaria copia esse código para o campo opcional Código da conta no CRUD Fadas, associando a matrícula à conta correta. A estudante consulta apenas sua matrícula, duas notas, média, faltas e frequência; não pode editar. A secretaria pode usar o botão Boletim na lista de fadas para demonstrar a área sem sair da conta administrativa. Três estudantes fictícias têm notas e frequência de exemplo. Para uma instalação existente anterior a esta versão, execute uma única vez `supabase/atualizacao_portal.sql`; em uma instalação nova, execute somente `schema.sql`.

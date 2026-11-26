@@ -27,3 +27,7 @@ Supabase Auth autentica o usuário; a tabela de administradores autoriza o acess
 ## Limitações e verificação
 
 Projeto acadêmico com dados fictícios, cadastro público de contas e acesso administrativo separado. O cadastro grava o nome apenas nos metadados de usuário e não cria registros de fadas nem concede privilégios. Teste da entrega de e-mails exige configuração do Supabase Auth. A publicação e o teste integrado dependem de um projeto Supabase real e de uma conta Vercel. Não é uma solução de produção com gestão de notas, frequência ou matrículas independentes.
+
+## Boletim e validações
+
+A tabela fadas contém user_id opcional, único e referenciado em auth.users, nota1, nota2, aulas e faltas. A média é (nota1 + nota2) / 2 quando ambas existem. Frequência = (aulas - faltas) / aulas × 100 quando aulas > 0. A secretaria lança dados pelo CRUD existente. A política RLS de SELECT permite à estudante consultar somente a linha vinculada ao seu ID; as políticas de escrita continuam exclusivas da administração. O código de conta não é senha nem concede acesso por si só. Validações no formulário e no banco: textos mínimos, curso único por nome sem distinção de maiúsculas, notas de 0 a 10, aulas e faltas inteiras de 0 a 1000 e faltas não superiores às aulas. O vínculo deve ser confirmado pela secretaria com a estudante correta. A prévia administrativa não muda permissões.
