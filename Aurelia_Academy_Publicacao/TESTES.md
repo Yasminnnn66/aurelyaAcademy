@@ -1,0 +1,27 @@
+# Evidências de testes — 26/11/2026
+
+Código de referência d2f9ba13. Testes SQL no PostgreSQL real do projeto, com papel authenticated e identidade administrativa, em uma transação revertida. Não são capturas de interface.
+
+| Teste | Esperado | Obtido | Resultado |
+|---|---|---|---|
+| 01 Cadastro curso | 1 registro | Registros encontrados: 1 | PASSOU |
+| 02 Cadastro fada | 1 registro com FK válida | Registros encontrados: 1 | PASSOU |
+| 03 Edição | Nota 9.50 | Nota: 9.50 | PASSOU |
+| 04 Exclusão | 0 registros | Registros encontrados: 0 | PASSOU |
+| 05 Pesquisa/paginação | 1 resultado; página 2 com 5 linhas | Pesquisa: 1; página 2: 5 | PASSOU |
+| 06 Dado inválido | 23514, nota 11 rejeitada | 23514 | PASSOU |
+| Extra FK | 23503, exclusão bloqueada | 23503 | PASSOU |
+
+Após rollback: cursos 6, fadas 10, mentoras 8, temporários 0. Os IDs temporários foram explícitos, sem consumir a sequência.
+
+## Evidência HTTP
+Preview dpl_B6utZunpEi95VSaySP9kCryCD2qx: / e /auth/confirm e /auth/auth-code-error retornaram 200 HTML; catálogo retornou 200 JSON com 6 cursos; conselho retornou 200 JSON com 8 mentoras; dashboard sem sessão retornou 403 JSON. A autora confirmou que o e-mail funcionou. Não houve teste de reenvio real automatizado.
+
+## Roteiro para evidência de interface
+1. Secretaria > Cursos > Novo cadastro: Curso Teste, área Teste, descrição com mais de 10 caracteres. Capture sucesso.
+2. Fadas > Novo cadastro: Fada Teste, espécie, reino, afinidade, Curso Teste, status Matriculada, 20 aulas, 2 faltas. Capture sucesso.
+3. Edite a fada: nota1 9,5 (use o separador aceito pelo campo). Capture boletim.
+4. Exclua a fada, confirme; exclua o curso temporário. Capture listagem.
+5. Pesquise por parte do nome, filtre e avance página. Capture resultado.
+6. Tente nota 11 ou faltas > aulas; capture erro e verifique que não gravou.
+Não publique senhas, e-mails reais, tokens ou códigos de conta nas capturas. Os resultados de interface devem ser preenchidos após executar cada teste.
