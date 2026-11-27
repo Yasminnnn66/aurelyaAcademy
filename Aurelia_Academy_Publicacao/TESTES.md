@@ -41,3 +41,7 @@ Verificar no navegador: novo cadastro exige escolha de espécie, reino, afinidad
 ## Testes de validação de nomes
 
 A regra JavaScript foi testada com 13 exemplos: nomes com espaços e acentos, espaços repetidos, nomes de cursos, espaços isolados, tabulações, números, símbolos e emoji. Todos os resultados esperados passaram. Verificar também o envio pelo PHP e a exclusão de curso vinculado no navegador autenticado; a chave estrangeira já impede essa exclusão. A criação de conta tem validação de nome no formulário, não uma nova restrição na tabela de autenticação.
+
+## Cadastro único de fadas
+
+Teste SQL em transação revertida: INSERT idêntico e INSERT com capitalização/espaços diferentes rejeitados (23505); INSERT com nome diferente permitido; UPDATE de notas permitido; UPDATE que criaria duplicidade rejeitado. A base ficou com 74 registros após remover exclusivamente a duplicidade autorizada (ID 79), preservando ID 78. Nenhum registro de teste permaneceu. Conferir mensagem do PHP no navegador autenticado.

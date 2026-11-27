@@ -107,6 +107,13 @@ ALTER TABLE public.fadas
 ALTER TABLE public.cursos ADD CONSTRAINT cursos_textos_minimos CHECK (length(trim(nome)) >= 2 AND length(trim(area)) >= 2 AND length(trim(descricao)) >= 10);
 ALTER TABLE public.mentoras ADD CONSTRAINT mentoras_textos_minimos CHECK (length(trim(nome)) >= 2 AND length(trim(especialidade)) >= 2 AND length(trim(reino)) >= 2);
 CREATE UNIQUE INDEX cursos_nome_unico ON public.cursos (lower(trim(nome)));
+CREATE UNIQUE INDEX fadas_cadastro_unico ON public.fadas (
+    lower(regexp_replace(trim(nome), ' +', ' ', 'g')),
+    lower(trim(especie)),
+    lower(trim(reino)),
+    lower(trim(afinidade)),
+    curso_id
+);
 CREATE POLICY estudante_propria_matricula ON public.fadas FOR SELECT TO authenticated USING ((SELECT auth.uid()) = user_id);
 -- Exemplos fictícios.
 UPDATE public.fadas SET nota1=8.5,nota2=9.2,aulas=40,faltas=2 WHERE nome='Nympha Fernveil' AND nota1 IS NULL AND nota2 IS NULL AND aulas=0;

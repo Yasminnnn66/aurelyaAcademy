@@ -50,3 +50,7 @@ Os campos tipo de fada, reino, afinidade mágica e área de curso têm opções 
 ## Validação de textos e exclusão
 
 Nomes de fadas, cursos, mentoras e especialidades aceitam somente letras (incluindo acentos) e espaços entre palavras. Espaços nas extremidades são removidos e espaços repetidos entre palavras são reduzidos a um. Campos vazios, só com espaços, números ou símbolos são rejeitados. A descrição aceita pontuação e números, mas deve conter letras e ter de 10 a 2000 caracteres. A criação de conta verifica o nome no formulário; os CRUDs verificam no JavaScript e no PHP. O banco mantém a chave estrangeira que impede excluir cursos com fadas ou mentoras vinculadas; o PHP apresenta uma mensagem específica nesse caso.
+
+### Cadastro duplicado de fadas
+
+Novas instalações já incluem o índice `fadas_cadastro_unico` em `schema.sql`. Em instalações antigas, após revisar duplicidades, aplique `supabase/impedir_fadas_duplicadas.sql` uma única vez. O PHP informa quando nome, espécie, reino, afinidade e curso já existem na mesma combinação.

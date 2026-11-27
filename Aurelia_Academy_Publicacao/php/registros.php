@@ -148,7 +148,16 @@ function salvar(PDO $pdo, string $tabela, array $dados, bool $editar): array {
             $sql = 'INSERT INTO public.fadas (nome, especie, reino, afinidade, curso_id, status, nota1, nota2, aulas, faltas, user_id) VALUES (:nome, :especie, :reino, :afinidade, :curso_id, :status, :nota1, :nota2, :aulas, :faltas, :user_id) RETURNING id';
         }
     }
-    $linha = executar($pdo, $sql, $valores)->fetch();
+    try {
+        $linha = executar($pdo, $sql, $valores)->fetch();
+    } catch (PDOException $e) {
+        // O índice UNIQUE também protege inserções diretas e simultâneas.
+        if ($tabela === 'fadas' && (string)$e->getCode() === '23505'
+            && strpos($e->getMessage(), 'fadas_cadastro_unico') !== false) {
+            throw new RuntimeException('Já existe uma estudante cadastrada com essas informações.', 400);
+        }
+        throw $e;
+    }
     if (!$linha) throw new RuntimeException('Registro não encontrado.', 404);
     return $linha;
 }

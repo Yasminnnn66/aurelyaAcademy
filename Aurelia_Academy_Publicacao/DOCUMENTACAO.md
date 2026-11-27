@@ -159,3 +159,7 @@ Listas oficiais: 10 espécies, 7 reinos, 14 afinidades e 6 áreas. O formulário
 ## Reforço das validações de texto
 
 Nomes e especialidades: letras Unicode e espaços entre palavras, com trim e normalização de espaços repetidos; mínimo de dois caracteres e limites anteriores. A descrição permite pontuação e números, mas exige ao menos uma letra e comprimento de 10 a 2000. As listas de opções, notas, aulas, faltas e vínculos mantêm suas validações. O formulário de criação de conta também valida o nome; a autenticação continua no Supabase. O PHP trata a violação de FK ao excluir um curso e informa que existem estudantes ou mentoras vinculadas. Nenhum registro existente foi alterado.
+
+## Validação adicional: cadastro único de fadas
+
+O índice `fadas_cadastro_unico` impede repetir a combinação de nome, espécie, reino, afinidade e curso, ignorando maiúsculas/minúsculas e espaços extras no nome. A regra vale para INSERT e UPDATE, inclusive no SQL Editor. Notas, faltas e situação não fazem parte da combinação. O PHP trata a violação 23505 desse índice e apresenta uma mensagem específica. Homônimas com a mesma combinação precisam de revisão manual; não há identificação civil no modelo fictício.
